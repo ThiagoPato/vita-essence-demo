@@ -242,7 +242,7 @@ function StoreApp() {
       'TOTAL ILUSTRATIVO: ' + money(cartTotal),
       '',
       'Nenhum pedido foi enviado ou registrado. Esta é apenas uma simulação visual.',
-    ].join('\\n');
+    ].join('\n');
     setPreparedOrder({ id, message, total: cartTotal, url: null });
     setCartStep('ready');
   }
