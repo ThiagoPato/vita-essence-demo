@@ -276,7 +276,7 @@ function StoreApp() {
           <div className="page-transition-orbit orbit-one" />
           <div className="page-transition-orbit orbit-two" />
           <div className="page-transition-core">
-            <span className="page-transition-mark">S</g/span>
+            <span className="page-transition-mark">S</span>
             <span className="page-transition-dot" />
           </div>
           <div className="page-transition-label">{transitionLabel}</div>
@@ -288,7 +288,7 @@ function StoreApp() {
           <div className="page-transition-orbit orbit-one" />
           <div className="page-transition-orbit orbit-two" />
           <div className="page-transition-core">
-            <span className="page-transition-mark">S</g/span>
+            <span className="page-transition-mark">S</span>
             <span className="page-transition-dot" />
           </div>
           <div className="page-transition-label">{transitionLabel}</div>
