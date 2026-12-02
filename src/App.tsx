@@ -21,8 +21,8 @@ function genericizeDemoProducts(items: Product[]): Product[] {
 
 const DEFAULT_WHATSAPP_NUMBER = '';
 type StoreSettings = { store_name:string; tagline:string; announcement:string; logo_url:string; whatsapp_number:string; hero_title:string; hero_description:string; story_title:string; story_description:string; contact_email:string; instagram_url:string };
-const DEFAULT_SETTINGS: StoreSettings = { store_name:'Vita Essence', tagline:'Suplementos & Bem-estar', announcement:'Demonstração — marca e produtos fictícios', logo_url:'', whatsapp_number:DEFAULT_WHATSAPP_NUMBER, hero_title:'Bem-estar começa com boas escolhas.', hero_description:'Descubra uma seleção de suplementos, vitaminas e produtos para fazer parte do seu dia a dia — com informação clara e uma compra simples.', story_title:'Pequenas escolhas. Mais intenção no dia.', story_description:'Acreditamos que cuidar de si não precisa ser complicado. Por isso, reunimos produtos em um espaço simples de explorar, com informações para você conhecer cada opção antes de decidir.', contact_email:'', instagram_url:'' };
-const CART_KEY = 'vita-essence-demo-cart-v1';
+const DEFAULT_SETTINGS: StoreSettings = { store_name:'Loja de Suplementos', tagline:'Suplementos & Bem-estar', announcement:'Projeto demonstrativo — produtos fictícios', logo_url:'', whatsapp_number:DEFAULT_WHATSAPP_NUMBER, hero_title:'Bem-estar começa com boas escolhas.', hero_description:'Descubra uma seleção de suplementos, vitaminas e produtos para fazer parte do seu dia a dia — com informação clara e uma compra simples.', story_title:'Pequenas escolhas. Mais intenção no dia.', story_description:'Acreditamos que cuidar de si não precisa ser complicado. Por isso, reunimos produtos em um espaço simples de explorar, com informações para você conhecer cada opção antes de decidir.', contact_email:'', instagram_url:'' };
+const CART_KEY = 'demo-loja-suplementos-cart-v1';
 const money = (value: number) => Number(value || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 
 type CheckoutForm = {
@@ -233,7 +233,7 @@ function StoreApp() {
     const id = createOrderId();
     const lines = cart.map(item => `${item.quantity}x ${cleanOrderText(item.name, 90)} — ${money(item.price * item.quantity)}`);
     const message = [
-      'VITA ESSENCE — PEDIDO DEMONSTRATIVO',
+      'SUPLEMENTOS & BEM-ESTAR — PEDIDO DEMONSTRATIVO',
       '',
       `SIMULAÇÃO #${id}`,
       '',
@@ -276,7 +276,7 @@ function StoreApp() {
           <div className="page-transition-orbit orbit-one" />
           <div className="page-transition-orbit orbit-two" />
           <div className="page-transition-core">
-            <span className="page-transition-mark">VE</span>
+            <span className="page-transition-mark">S</g/span>
             <span className="page-transition-dot" />
           </div>
           <div className="page-transition-label">{transitionLabel}</div>
@@ -288,7 +288,7 @@ function StoreApp() {
           <div className="page-transition-orbit orbit-one" />
           <div className="page-transition-orbit orbit-two" />
           <div className="page-transition-core">
-            <span className="page-transition-mark">VE</span>
+            <span className="page-transition-mark">S</g/span>
             <span className="page-transition-dot" />
           </div>
           <div className="page-transition-label">{transitionLabel}</div>
@@ -296,7 +296,7 @@ function StoreApp() {
       )}
       <div className="announcement"><span>{storeSettings.store_name.toUpperCase()}</span><i /> {storeSettings.announcement}</div>
       <header className="site-header">
-        <a className="wordmark" href="#inicio" onClick={(e)=>{e.preventDefault();navigateToPage('home');setMobileMenu(false);}} aria-label={storeSettings.store_name + ' — início'}>{storeSettings.logo_url ? <img className="store-logo-image" src={storeSettings.logo_url} alt={storeSettings.store_name}/> : <><span className="wordmark-symbol">v<span>.</span></span><span className="wordmark-type"><strong>{storeSettings.store_name.toLowerCase()}</strong><small>{storeSettings.tagline.toUpperCase()}</small></span></>}</a>
+        <a className="wordmark" href="#inicio" onClick={(e)=>{e.preventDefault();navigateToPage('home');setMobileMenu(false);}} aria-label={storeSettings.store_name + ' — início'}>{storeSettings.logo_url ? <img className="store-logo-image" src={storeSettings.logo_url} alt={storeSettings.store_name}/> : <><span className="wordmark-symbol">s<span>.</span></span><span className="wordmark-type"><strong>{storeSettings.store_name.toLowerCase()}</strong><small>{storeSettings.tagline.toUpperCase()}</small></span></>}</a>
         <nav className={'main-nav ' + (mobileMenu ? 'is-open' : '')} aria-label="Navegação principal">
           <a className={page==='home'?'active':''} href="#inicio" onClick={(e)=>{e.preventDefault();navigateToPage('home');setMobileMenu(false);}}>Início</a>
           <a className={page==='products'?'active':''} href="#produtos" onClick={(e)=>{e.preventDefault();navigateToPage('products');setMobileMenu(false);}}>Produtos</a>
@@ -318,17 +318,17 @@ function StoreApp() {
             <span className="overline"><span /> UMA ESCOLHA PARA CADA ROTINA</span>
             <h1>{storeSettings.hero_title}</h1>
             <p>{storeSettings.hero_description}</p>
-            <div className="hero-ctas"><a className="btn-dark" href="#produtos" onClick={(e)=>{e.preventDefault();navigateToPage('products');}}>Explorar produtos <ArrowRight size={17} /></a><a className="underlined-link" href="#essencia" onClick={(e)=>{e.preventDefault();navigateToPage('about');}}>Conheça a Vita Essence <ArrowDown size={15} /></a></div>
+            <div className="hero-ctas"><a className="btn-dark" href="#produtos" onClick={(e)=>{e.preventDefault();navigateToPage('products');}}>Explorar produtos <ArrowRight size={17} /></a><a className="underlined-link" href="#essencia" onClick={(e)=>{e.preventDefault();navigateToPage('about');}}>Conheça a Loja de Suplementos <ArrowDown size={15} /></a></div>
             <div className="hero-footnote"><span><ShieldCheck size={16} /> Compra assistida</span><span><Leaf size={16} /> Cuidado em cada escolha</span></div>
           </div>
-          <div className="hero-art" aria-label="Seleção de produtos Vita Essence">
-            <div className="hero-art-top"><span>VITA ESSENCE</span><span>01 / 03</span></div>
+          <div className="hero-art" aria-label="Seleção de produtos Loja de Suplementos">
+            <div className="hero-art-top"><span>SUPLEMENTOS & BEM-ESTAR</span><span>01 / 03</span></div>
             <div className="hero-photo-main">{catalog[0] && <ProductImage product={catalog[0]} />}</div>
             <div className="hero-photo-secondary">{catalog[1] && <ProductImage product={catalog[1]} />}</div>
-            <div className="hero-stamp"><span>VE</span><small>FEITO PARA<br />A SUA ROTINA</small></div>
+            <div className="hero-stamp"><span>S</span><small>FEITO PARA<br />A SUA ROTINA</small></div>
             <div className="hero-art-caption"><strong>Escolhas conscientes.</strong><span>Uma rotina de cada vez.</span></div>
           </div>
-          <div className="hero-index">01 — VITA ESSENCE / WELLNESS</div>
+          <div className="hero-index">01 — SUPLEMENTOS & BEM-ESTAR / WELLNESS</div>
         </section>
 
         <section className={'benefit-ribbon '+(page==='home'?'':'page-hidden')} aria-label="Diferenciais da loja">
@@ -337,8 +337,8 @@ function StoreApp() {
           <div><ShoppingBag size={19} /><span><strong>Pedido simplificado</strong><small>Monte sua sacola com facilidade</small></span></div>
         </section>
 
-        <section className={'collection-section page-section '+(page==='products'?'':'page-hidden')} id="produtos"><div className="page-intro"><span className="overline">VITA ESSENCE / CATÁLOGO</span><h1>Produtos para <em>conhecer.</em></h1><p>Explore as categorias, compare informações e encontre os itens disponíveis na loja.</p></div>
-          <div className="collection-intro"><div><span className="overline">A SELEÇÃO VITA ESSENCE</span><h2>Encontre o que faz<br /><em>sentido para você.</em></h2></div><p>Explore o catálogo, conheça os detalhes de cada item e monte sua sacola no seu ritmo.</p></div>
+        <section className={'collection-section page-section '+(page==='products'?'':'page-hidden')} id="produtos"><div className="page-intro"><span className="overline">SUPLEMENTOS & BEM-ESTAR / CATÁLOGO</span><h1>Produtos para <em>conhecer.</em></h1><p>Explore as categorias, compare informações e encontre os itens disponíveis na loja.</p></div>
+          <div className="collection-intro"><div><span className="overline">A SELEÇÃO SUPLEMENTOS & BEM-ESTAR</span><h2>Encontre o que faz<br /><em>sentido para você.</em></h2></div><p>Explore o catálogo, conheça os detalhes de cada item e monte sua sacola no seu ritmo.</p></div>
           <div className="catalog-controls">
             <label className="catalog-search"><Search size={18} /><input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Buscar por produto ou categoria" aria-label="Buscar produtos" /></label>
             <label className="sort-control"><span>Ordenar:</span><select value={sort} onChange={(e) => setSort(e.target.value)} aria-label="Ordenar produtos"><option value="featured">Relevância</option><option value="name">Nome A–Z</option><option value="price-asc">Menor preço</option><option value="price-desc">Maior preço</option></select><ChevronDown size={15} /></label>
@@ -357,11 +357,11 @@ function StoreApp() {
               <div className="product-details"><span className="product-kind">{product.category}</span><button type="button" className="product-name" onClick={() => setSelectedProduct(product)}>{product.name}</button><p>{product.description}</p><div className="product-purchase"><strong>{money(product.price)}</strong><button type="button" onClick={() => addToCart(product)} aria-label={'Adicionar ' + product.name + ' à sacola'}><Plus size={17} /><span>Adicionar</span></button></div></div>
             </article>
           ))}</div> : <div className="no-results"><Search size={25} /><h3>Nenhum produto encontrado</h3><p>Tente outro termo ou remova o filtro de categoria.</p><button type="button" onClick={() => { setSearch(''); setActiveCategory('Todos'); }}>Limpar filtros</button></div>}
-          <div className="catalog-bottom"><span>VITA ESSENCE — SELEÇÃO ATUAL</span><a href="#inicio" onClick={(e)=>{e.preventDefault();navigateToPage('home');}}>Voltar ao início <ArrowDown size={14} /></a></div>
+          <div className="catalog-bottom"><span>SUPLEMENTOS & BEM-ESTAR — SELEÇÃO ATUAL</span><a href="#inicio" onClick={(e)=>{e.preventDefault();navigateToPage('home');}}>Voltar ao início <ArrowDown size={14} /></a></div>
         </section>
 
         <section className={'brand-story page-section '+(page==='about'?'':'page-hidden')} id="essencia">
-          <div className="story-image"><div className="story-image-inner"><span>V.</span><small>{storeSettings.store_name.toUpperCase()}<br />{storeSettings.tagline.toUpperCase()}</small></div><span className="story-image-index">EST. VITA ESSENCE</span></div>
+          <div className="story-image"><div className="story-image-inner"><span>V.</span><small>{storeSettings.store_name.toUpperCase()}<br />{storeSettings.tagline.toUpperCase()}</small></div><span className="story-image-index">EST. SUPLEMENTOS & BEM-ESTAR</span></div>
           <div className="story-copy"><span className="overline">NOSSA ESSÊNCIA</span><h2>{storeSettings.story_title}</h2><p>{storeSettings.story_description}</p><div className="story-values"><div><span>01</span><strong>Clareza</strong><small>Informações objetivas para escolher com consciência.</small></div><div><span>02</span><strong>Praticidade</strong><small>Uma experiência direta, do catálogo à sacola.</small></div></div><a className="btn-outline" href="#produtos" onClick={(e)=>{e.preventDefault();navigateToPage('products');}}>Conhecer o catálogo <ArrowRight size={16} /></a></div>
         </section>
 
@@ -375,12 +375,12 @@ function StoreApp() {
           </div>
         </section>
 
-        <section className={'closing-banner '+(page==='home'?'':'page-hidden')}><div><span className="overline">VITA ESSENCE</span><h2>Seu próximo passo<br />começa com <em>informação.</em></h2></div><a className="btn-cream" href="#produtos" onClick={(e)=>{e.preventDefault();navigateToPage('products');}}>Explorar a seleção <ArrowRight size={17} /></a><span className="closing-mark">v.</span></section>
+        <section className={'closing-banner '+(page==='home'?'':'page-hidden')}><div><span className="overline">SUPLEMENTOS & BEM-ESTAR</span><h2>Seu próximo passo<br />começa com <em>informação.</em></h2></div><a className="btn-cream" href="#produtos" onClick={(e)=>{e.preventDefault();navigateToPage('products');}}>Explorar a seleção <ArrowRight size={17} /></a><span className="closing-mark">s.</span></section>
       </main>
 
       <footer className="site-footer">
         <div className="footer-main">
-          <a className="wordmark footer-wordmark" href="#inicio" onClick={(e)=>{e.preventDefault();navigateToPage('home');}}>{storeSettings.logo_url?<img className="store-logo-image" src={storeSettings.logo_url} alt={storeSettings.store_name}/>:<><span className="wordmark-symbol">v<span>.</span></span><span className="wordmark-type"><strong>{storeSettings.store_name.toLowerCase()}</strong><small>{storeSettings.tagline.toUpperCase()}</small></span></>}</a>
+          <a className="wordmark footer-wordmark" href="#inicio" onClick={(e)=>{e.preventDefault();navigateToPage('home');}}>{storeSettings.logo_url?<img className="store-logo-image" src={storeSettings.logo_url} alt={storeSettings.store_name}/>:<><span className="wordmark-symbol">s<span>.</span></span><span className="wordmark-type"><strong>{storeSettings.store_name.toLowerCase()}</strong><small>{storeSettings.tagline.toUpperCase()}</small></span></>}</a>
           <p>{storeSettings.tagline}.<br />Uma seleção para acompanhar sua rotina.</p>
           <div className="footer-links"><button type="button" onClick={()=>navigateToPage('products')}>Produtos</button><button type="button" onClick={()=>navigateToPage('about')}>Nossa essência</button><button type="button" onClick={()=>navigateToPage('info')}>Informações</button><button type="button" onClick={() => setPrivacyOpen(true)}>Privacidade</button></div>
         </div>
@@ -391,7 +391,7 @@ function StoreApp() {
         <aside className="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cart-title">
           <div className="panel-heading">
             <div>
-              <span className="overline">VITA ESSENCE / SUA SELEÇÃO</span>
+              <span className="overline">SUPLEMENTOS & BEM-ESTAR / SUA SELEÇÃO</span>
               <h2 id="cart-title">{cartStep === 'cart' ? 'Sua sacola' : cartStep === 'checkout' ? 'Simular pedido' : 'Pedido preparado'} <small>({cartCount})</small></h2>
             </div>
             <button className="round-close" type="button" onClick={() => setCartOpen(false)} aria-label="Fechar sacola"><X size={20} /></button>
@@ -442,7 +442,7 @@ function StoreApp() {
 
           {cartStep === 'ready' && preparedOrder && <div className="order-ready">
             <div className="order-ready-icon"><CheckCircle2 size={31} /></div>
-            <span className="overline">VITA ESSENCE / QUASE LÁ</span>
+            <span className="overline">SUPLEMENTOS & BEM-ESTAR / QUASE LÁ</span>
             <h3>Pedido #{preparedOrder.id} preparado.</h3>
             <p>Confira o resumo demonstrativo. Nenhum pedido será enviado ou registrado.</p>
             <div className="order-ready-summary"><div><span>Produtos</span><strong>{money(preparedOrder.total)}</strong></div><div><span>Frete e prazo</span><strong>A confirmar</strong></div></div>
@@ -458,7 +458,7 @@ function StoreApp() {
       </div>}
 
       {privacyOpen && <div className="modal-backdrop" role="presentation" onMouseDown={(e) => { if (e.target === e.currentTarget) setPrivacyOpen(false); }}>
-        <section className="privacy-modal" role="dialog" aria-modal="true" aria-labelledby="privacy-title"><div className="panel-heading"><div><span className="overline">VITA ESSENCE / TRANSPARÊNCIA</span><h2 id="privacy-title">Privacidade</h2></div><button className="round-close" type="button" onClick={() => setPrivacyOpen(false)} aria-label="Fechar política"><X size={20} /></button></div><div className="privacy-copy"><h3>Sobre esta demonstração</h3><p>O catálogo contém produtos fictícios definidos no próprio código. O projeto não se conecta a um banco de dados, serviço de autenticação ou painel administrativo.</p><h3>Dados e privacidade</h3><p>O checkout não solicita nome, telefone, endereço ou dados de pagamento. A sacola pode ser mantida no armazenamento local do navegador para preservar a simulação durante a navegação. Nenhum dado é enviado a uma empresa.</p><h3>Pedidos e pagamentos</h3><p>O resumo gerado é apenas ilustrativo. Não há envio de pedidos, cobrança, pagamento, entrega ou integração com WhatsApp.</p><h3>Serviços externos</h3><p>O site utiliza imagens e fontes hospedadas por serviços externos, que podem receber dados técnicos da conexão, como o endereço IP.</p></div></section>
+        <section className="privacy-modal" role="dialog" aria-modal="true" aria-labelledby="privacy-title"><div className="panel-heading"><div><span className="overline">SUPLEMENTOS & BEM-ESTAR / TRANSPARÊNCIA</span><h2 id="privacy-title">Privacidade</h2></div><button className="round-close" type="button" onClick={() => setPrivacyOpen(false)} aria-label="Fechar política"><X size={20} /></button></div><div className="privacy-copy"><h3>Sobre esta demonstração</h3><p>O catálogo contém produtos fictícios definidos no próprio código. O projeto não se conecta a um banco de dados, serviço de autenticação ou painel administrativo.</p><h3>Dados e privacidade</h3><p>O checkout não solicita nome, telefone, endereço ou dados de pagamento. A sacola pode ser mantida no armazenamento local do navegador para preservar a simulação durante a navegação. Nenhum dado é enviado a uma empresa.</p><h3>Pedidos e pagamentos</h3><p>O resumo gerado é apenas ilustrativo. Não há envio de pedidos, cobrança, pagamento, entrega ou integração com WhatsApp.</p><h3>Serviços externos</h3><p>O site utiliza imagens e fontes hospedadas por serviços externos, que podem receber dados técnicos da conexão, como o endereço IP.</p></div></section>
       </div>}
     </div>
   );
