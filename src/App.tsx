@@ -368,10 +368,10 @@ function StoreApp() {
         <section className={'information-section page-section '+(page==='info'?'':'page-hidden')} id="informacoes">
           <div className="information-heading"><span className="overline">ANTES DE ESCOLHER</span><h2>Informação também<br /><em>faz parte do cuidado.</em></h2></div>
           <div className="information-list">
-            <details><summary>Contato da loja <Plus size={17} /></summary><p>{storeSettings.contact_email ? <>E-mail: {storeSettings.contact_email}. </> : <>O atendimento é feito pelo WhatsApp informado no checkout. </>}{storeSettings.instagram_url ? <>Instagram: <a href={storeSettings.instagram_url} target="_blank" rel="noreferrer">visitar perfil oficial</a>.</> : null}</p></details>
-            <details><summary>Como faço um pedido? <Plus size={17} /></summary><p>Adicione os produtos à sacola, informe seus dados e o endereço de entrega e confira o resumo. Se o WhatsApp oficial estiver configurado, você poderá abrir a conversa com a mensagem pronta. O pedido só chega à loja depois que você toca em Enviar.</p></details>
+            <details><summary>Contato da loja <Plus size={17} /></summary><p>{storeSettings.contact_email ? <>E-mail: {storeSettings.contact_email}. </> : <>Esta demonstração não possui canal de atendimento conectado. </>}{storeSettings.instagram_url ? <>Instagram: <a href={storeSettings.instagram_url} target="_blank" rel="noreferrer">visitar perfil oficial</a>.</> : null}</p></details>
+            <details><summary>Como faço um pedido? <Plus size={17} /></summary><p>Adicione produtos à sacola e avance para gerar um resumo demonstrativo. Nenhum dado pessoal é solicitado e nenhuma mensagem é enviada.</p></details>
             <details><summary>Onde encontro informações completas? <Plus size={17} /></summary><p>Consulte a descrição disponível em cada item. Para composição, modo de uso, advertências e informações regulatórias, confira sempre o rótulo e os dados oficiais do fabricante.</p></details>
-            <details><summary>Como confirmo entrega e pagamento? <Plus size={17} /></summary><p>O checkout registra sua preferência de pagamento e o endereço informado. A loja confirma disponibilidade, frete, prazo e formas de pagamento pelo WhatsApp antes de concluir o atendimento.</p></details>
+            <details><summary>Como confirmo entrega e pagamento? <Plus size={17} /></summary><p>O checkout é apenas uma simulação visual. Não há pagamento, entrega ou confirmação de pedido.</p></details>
           </div>
         </section>
 
@@ -392,7 +392,7 @@ function StoreApp() {
           <div className="panel-heading">
             <div>
               <span className="overline">VITA ESSENCE / SUA SELEÇÃO</span>
-              <h2 id="cart-title">{cartStep === 'cart' ? 'Sua sacola' : cartStep === 'checkout' ? 'Dados para entrega' : 'Pedido preparado'} <small>({cartCount})</small></h2>
+              <h2 id="cart-title">{cartStep === 'cart' ? 'Sua sacola' : cartStep === 'checkout' ? 'Simular pedido' : 'Pedido preparado'} <small>({cartCount})</small></h2>
             </div>
             <button className="round-close" type="button" onClick={() => setCartOpen(false)} aria-label="Fechar sacola"><X size={20} /></button>
           </div>
@@ -400,9 +400,9 @@ function StoreApp() {
           <div className="checkout-progress" aria-label="Etapas do pedido">
             <span className={cartStep === 'cart' ? 'active' : 'complete'}><b>1</b> Sacola</span>
             <i />
-            <span className={cartStep === 'checkout' ? 'active' : cartStep === 'ready' ? 'complete' : ''}><b>2</b> Entrega</span>
+            <span className={cartStep === 'checkout' ? 'active' : cartStep === 'ready' ? 'complete' : ''}><b>2</b> Simulação</span>
             <i />
-            <span className={cartStep === 'ready' ? 'active' : ''}><b>3</b> Envio</span>
+            <span className={cartStep === 'ready' ? 'active' : ''}><b>3</b> Resumo</span>
           </div>
 
           {cartStep === 'cart' && (cart.length ? <>
@@ -458,7 +458,7 @@ function StoreApp() {
       </div>}
 
       {privacyOpen && <div className="modal-backdrop" role="presentation" onMouseDown={(e) => { if (e.target === e.currentTarget) setPrivacyOpen(false); }}>
-        <section className="privacy-modal" role="dialog" aria-modal="true" aria-labelledby="privacy-title"><div className="panel-heading"><div><span className="overline">VITA ESSENCE / TRANSPARÊNCIA</span><h2 id="privacy-title">Privacidade</h2></div><button className="round-close" type="button" onClick={() => setPrivacyOpen(false)} aria-label="Fechar política"><X size={20} /></button></div><div className="privacy-copy"><h3>Como esta loja funciona</h3><p>Esta versão utiliza um catálogo de produtos fictícios definido no próprio código. Não há conexão com banco de dados. A sacola pode ser salva no armazenamento local do seu navegador para que os itens continuem disponíveis quando você voltar ao site.</p><h3>Cookies e rastreamento</h3><p>Esta versão da loja não inclui pixels de publicidade, remarketing ou ferramentas de análise de navegação no código da interface. O site carrega fontes e imagens de serviços externos, que podem receber dados técnicos da conexão, como o endereço IP. A sacola usa armazenamento local do navegador, não um cookie de publicidade. Se ferramentas não essenciais de rastreamento forem adicionadas no futuro, as preferências de privacidade deverão ser apresentadas antes de ativá-las, quando aplicável.</p><h3>Área administrativa</h3><p>O acesso administrativo utiliza autenticação do banco de dados. A área é destinada à gestão da loja e não é necessária para navegar pelo catálogo.</p><h3>Pedidos</h3><p>Os dados preenchidos no checkout são usados para montar o resumo do pedido. Se você marcar “Lembrar meus dados”, nome, telefone e endereço ficam salvos somente no armazenamento local deste navegador. Nenhum pedido é enviado, armazenado ou processado. Frete, pagamento e entrega são apenas elementos ilustrativos.</p><p className="privacy-note">Este texto descreve o funcionamento atual da interface. Antes da operação comercial, complemente a política com a identificação e os canais oficiais do responsável pela loja, os prazos de retenção e os meios para exercer direitos previstos na LGPD.</p></div></section>
+        <section className="privacy-modal" role="dialog" aria-modal="true" aria-labelledby="privacy-title"><div className="panel-heading"><div><span className="overline">VITA ESSENCE / TRANSPARÊNCIA</span><h2 id="privacy-title">Privacidade</h2></div><button className="round-close" type="button" onClick={() => setPrivacyOpen(false)} aria-label="Fechar política"><X size={20} /></button></div><div className="privacy-copy"><h3>Sobre esta demonstração</h3><p>O catálogo contém produtos fictícios definidos no próprio código. O projeto não se conecta a um banco de dados, serviço de autenticação ou painel administrativo.</p><h3>Dados e privacidade</h3><p>O checkout não solicita nome, telefone, endereço ou dados de pagamento. A sacola pode ser mantida no armazenamento local do navegador para preservar a simulação durante a navegação. Nenhum dado é enviado a uma empresa.</p><h3>Pedidos e pagamentos</h3><p>O resumo gerado é apenas ilustrativo. Não há envio de pedidos, cobrança, pagamento, entrega ou integração com WhatsApp.</p><h3>Serviços externos</h3><p>O site utiliza imagens e fontes hospedadas por serviços externos, que podem receber dados técnicos da conexão, como o endereço IP.</p></div></section>
       </div>}
     </div>
   );
