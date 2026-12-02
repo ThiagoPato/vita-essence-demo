@@ -107,7 +107,7 @@ h1,h2,h3,h4,.wordmark-type strong,.product-name,.product-modal-copy h2,.collecti
 
 
 /* =========================================================
-   Golden Lify — polished responsive layer
+   Loja de Suplementos — polished responsive layer
    ========================================================= */
 :root{
   --content-max:1480px;
@@ -343,7 +343,7 @@ body{font-size:16px}.hero-content>p,.story-copy>p,.information-list details p,.c
 
 
 /* =========================================================
-   Golden Lify — page transition / GL orbital loader
+   Loja de Suplementos — page transition / GL orbital loader
    ========================================================= */
 .page-transition{
   position:fixed;
@@ -502,7 +502,7 @@ body{font-size:16px}.hero-content>p,.story-copy>p,.information-list details p,.c
 
 
 /* =========================================================
-   Golden Lify Admin — mobile responsive overhaul
+   Loja de Suplementos Admin — mobile responsive overhaul
    ========================================================= */
 @media(max-width:640px){
   .admin-shell{
