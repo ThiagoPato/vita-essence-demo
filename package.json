@@ -1,8 +1,8 @@
 {
-  "name": "vita-essence-demo",
+  "name": "demo-loja-suplementos",
   "private": true,
   "version": "0.1.0",
-  "description": "Vita Essence — loja demonstrativa fictícia de suplementos e bem-estar",
+  "description": "Loja demonstrativa fictícia de suplementos e bem-estar",
   "type": "module",
   "scripts": {
     "dev": "vite",
