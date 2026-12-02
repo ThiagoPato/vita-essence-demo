@@ -375,7 +375,7 @@ function StoreApp() {
           </div>
         </section>
 
-        <section className={'closing-banner '+(page==='home'?'':'page-hidden')}><div><span className="overline">VITA ESSENCE</span><h2>Seu próximo passo<br />começa com <em>informação.</em></h2></div><a className="btn-cream" href="#produtos" onClick={(e)=>{e.preventDefault();navigateToPage('products');}}>Explorar a seleção <ArrowRight size={17} /></a><span className="closing-mark">g.</span></section>
+        <section className={'closing-banner '+(page==='home'?'':'page-hidden')}><div><span className="overline">VITA ESSENCE</span><h2>Seu próximo passo<br />começa com <em>informação.</em></h2></div><a className="btn-cream" href="#produtos" onClick={(e)=>{e.preventDefault();navigateToPage('products');}}>Explorar a seleção <ArrowRight size={17} /></a><span className="closing-mark">v.</span></section>
       </main>
 
       <footer className="site-footer">
