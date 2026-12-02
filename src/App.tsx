@@ -288,7 +288,7 @@ function StoreApp() {
           <div className="page-transition-orbit orbit-one" />
           <div className="page-transition-orbit orbit-two" />
           <div className="page-transition-core">
-            <span className="page-transition-mark">GL</span>
+            <span className="page-transition-mark">VE</span>
             <span className="page-transition-dot" />
           </div>
           <div className="page-transition-label">{transitionLabel}</div>
@@ -325,7 +325,7 @@ function StoreApp() {
             <div className="hero-art-top"><span>VITA ESSENCE</span><span>01 / 03</span></div>
             <div className="hero-photo-main">{catalog[0] && <ProductImage product={catalog[0]} />}</div>
             <div className="hero-photo-secondary">{catalog[1] && <ProductImage product={catalog[1]} />}</div>
-            <div className="hero-stamp"><span>GL</span><small>FEITO PARA<br />A SUA ROTINA</small></div>
+            <div className="hero-stamp"><span>VE</span><small>FEITO PARA<br />A SUA ROTINA</small></div>
             <div className="hero-art-caption"><strong>Escolhas conscientes.</strong><span>Uma rotina de cada vez.</span></div>
           </div>
           <div className="hero-index">01 — VITA ESSENCE / WELLNESS</div>
@@ -361,7 +361,7 @@ function StoreApp() {
         </section>
 
         <section className={'brand-story page-section '+(page==='about'?'':'page-hidden')} id="essencia">
-          <div className="story-image"><div className="story-image-inner"><span>G.</span><small>{storeSettings.store_name.toUpperCase()}<br />{storeSettings.tagline.toUpperCase()}</small></div><span className="story-image-index">EST. VITA ESSENCE</span></div>
+          <div className="story-image"><div className="story-image-inner"><span>V.</span><small>{storeSettings.store_name.toUpperCase()}<br />{storeSettings.tagline.toUpperCase()}</small></div><span className="story-image-index">EST. VITA ESSENCE</span></div>
           <div className="story-copy"><span className="overline">NOSSA ESSÊNCIA</span><h2>{storeSettings.story_title}</h2><p>{storeSettings.story_description}</p><div className="story-values"><div><span>01</span><strong>Clareza</strong><small>Informações objetivas para escolher com consciência.</small></div><div><span>02</span><strong>Praticidade</strong><small>Uma experiência direta, do catálogo à sacola.</small></div></div><a className="btn-outline" href="#produtos" onClick={(e)=>{e.preventDefault();navigateToPage('products');}}>Conhecer o catálogo <ArrowRight size={16} /></a></div>
         </section>
 
@@ -380,7 +380,7 @@ function StoreApp() {
 
       <footer className="site-footer">
         <div className="footer-main">
-          <a className="wordmark footer-wordmark" href="#inicio" onClick={(e)=>{e.preventDefault();navigateToPage('home');}}>{storeSettings.logo_url?<img className="store-logo-image" src={storeSettings.logo_url} alt={storeSettings.store_name}/>:<><span className="wordmark-symbol">g<span>.</span></span><span className="wordmark-type"><strong>{storeSettings.store_name.toLowerCase()}</strong><small>{storeSettings.tagline.toUpperCase()}</small></span></>}</a>
+          <a className="wordmark footer-wordmark" href="#inicio" onClick={(e)=>{e.preventDefault();navigateToPage('home');}}>{storeSettings.logo_url?<img className="store-logo-image" src={storeSettings.logo_url} alt={storeSettings.store_name}/>:<><span className="wordmark-symbol">v<span>.</span></span><span className="wordmark-type"><strong>{storeSettings.store_name.toLowerCase()}</strong><small>{storeSettings.tagline.toUpperCase()}</small></span></>}</a>
           <p>{storeSettings.tagline}.<br />Uma seleção para acompanhar sua rotina.</p>
           <div className="footer-links"><button type="button" onClick={()=>navigateToPage('products')}>Produtos</button><button type="button" onClick={()=>navigateToPage('about')}>Nossa essência</button><button type="button" onClick={()=>navigateToPage('info')}>Informações</button><button type="button" onClick={() => setPrivacyOpen(true)}>Privacidade</button></div>
         </div>
